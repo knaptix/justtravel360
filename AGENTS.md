@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep route metadata in `src/routes`, shared JUSTTRAVEL360 pages and chrome in `src/components/justtravel360`, and booking/contact values in `src/lib/justtravel360.ts`; this preserves the imported site's separation of content and business details.
