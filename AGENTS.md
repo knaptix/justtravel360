@@ -31,3 +31,4 @@ use the editor.
 
 ## Project architecture
 - Keep route metadata in `src/routes`, shared JUSTTRAVEL360 pages and chrome in `src/components/justtravel360`, and booking/contact values in `src/lib/justtravel360.ts`; this preserves the imported site's separation of content and business details.
+- Handle public newsletter signups in a validated server function backed by an insert-only table policy, so the public site can collect addresses without exposing the list.
