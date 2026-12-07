@@ -145,7 +145,7 @@ function NewsletterSignup() {
   return (
     <section aria-labelledby="newsletter-title" className="min-w-0">
       <p className="mb-2 text-xs font-semibold uppercase text-terracotta">Notes from the road</p>
-      <h2 id="newsletter-title" className="font-display text-xl font-semibold text-ocean">A little inspiration, occasionally.</h2>
+      <h2 id="newsletter-title" className="font-display text-xl font-semibold text-ocean">A little inspiration from the road.</h2>
       <p className="mt-2 max-w-sm text-sm leading-6 text-charcoal/70">Join the list for future journeys and stories.</p>
       <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
         <Input
