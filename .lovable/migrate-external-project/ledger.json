@@ -89,7 +89,7 @@
     {
       "capability": "verification",
       "source": "Target project preview",
-      "outcome": "All five routes and unique metadata passed; mobile navigation and destination filters worked; the 4,999-rupee inquiry and telephone links matched; six tests passed; no browser errors were observed.",
+      "outcome": "All five routes and unique metadata passed on desktop; all five routes fit phone width; mobile navigation and destination filters worked; the 4,999-rupee inquiry and telephone links matched; six tests passed; no browser errors were observed.",
       "status": "verified",
       "next_action": "No further technical verification for the observed static site."
     }
