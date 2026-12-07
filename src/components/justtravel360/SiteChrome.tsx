@@ -101,13 +101,18 @@ export function SiteHeader() {
           to="/"
           aria-label="JUSTTRAVEL360 home"
           onClick={() => setMenuOpen(false)}
-          className="flex min-w-0 items-center"
+          className="flex min-w-0 items-center gap-2"
         >
           <img
             src={logoAsset}
-            alt="JUSTTRAVEL360 — We build through travel"
-            className="h-auto w-[min(44vw,11rem)] shrink-0 object-contain object-left sm:w-44"
+            alt=""
+            aria-hidden="true"
+            className="size-11 shrink-0 rounded-sm bg-brand-white object-contain p-1 sm:size-12"
           />
+          <span className="min-w-0">
+            <span className="block whitespace-nowrap font-display text-base font-bold leading-tight text-forest sm:text-lg">JUSTTRAVEL360</span>
+            <span className="hidden whitespace-nowrap text-[9px] font-semibold uppercase leading-tight text-terracotta sm:block">We build through travel</span>
+          </span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-6 lg:flex">
