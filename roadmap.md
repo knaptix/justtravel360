@@ -8,4 +8,4 @@
 - [x] Preserve destination filters, contact details, and the ₹4,999 inquiry-only booking flow.
 - [x] Run focused tests and verify desktop/mobile interactions, page metadata, and preview health.
 - [x] Use original editorial travel stories in place of unverifiable customer testimonials.
-- [ ] Add social media links after the owner supplies official profile URLs.
+- [ ] Mirror the requested header labels and actions in the footer; add social icons now and link them once official URLs are supplied.
