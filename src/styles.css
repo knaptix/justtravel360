@@ -38,8 +38,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", Arial, sans-serif;
+  --font-display: "Montserrat", Arial, sans-serif;
+  --font-sans: "Montserrat", Arial, sans-serif;
   --color-forest: var(--brand-forest);
   --color-gold: var(--brand-gold);
   --color-ocean: var(--brand-ocean);
@@ -85,14 +85,14 @@
 
 :root {
   --radius: 0.45rem;
-  --brand-forest: oklch(0.3277 0.0492 178.56);
+  --brand-forest: oklch(0.4034 0.0586 232.53);
   --brand-gold: oklch(0.7615 0.1138 73.52);
   --brand-ocean: oklch(0.4034 0.0586 232.53);
-  --brand-terracotta: oklch(0.6246 0.127 42.7);
-  --brand-ivory: oklch(0.9613 0.0111 89.72);
+  --brand-terracotta: oklch(0.6246 0.1270 42.70);
+  --brand-ivory: oklch(0.9818 0.0054 95.10);
   --brand-white: oklch(1 0 0);
-  --brand-charcoal: oklch(0.278 0.0101 164.15);
-  --brand-muted-grey: oklch(0.5802 0.0108 140.5);
+  --brand-charcoal: oklch(0.2780 0.0101 164.15);
+  --brand-muted-grey: color-mix(in oklch, var(--brand-charcoal) 52%, var(--brand-ivory));
   --background: var(--brand-ivory);
   --foreground: var(--brand-charcoal);
   --card: var(--brand-white);
@@ -167,6 +167,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 }
 

@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteFooter, SiteHeader } from "../components/justtravel360/SiteChrome";
+import { SiteFooter, SiteHeader, WhatsAppFloatingButton } from "../components/justtravel360/SiteChrome";
 
 function NotFoundComponent() {
   return (
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),
@@ -131,6 +131,7 @@ function RootComponent() {
         <SiteHeader />
         <Outlet />
         <SiteFooter />
+        <WhatsAppFloatingButton />
       </div>
     </QueryClientProvider>
   );

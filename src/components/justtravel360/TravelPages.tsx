@@ -102,7 +102,7 @@ const featuredTrips = [
   },
 ];
 
-const homeDestinations = destinations.filter((destination) => destination.name !== "Rajasthan");
+const homeDestinations = destinations;
 
 function WhatsAppCta({
   message,
@@ -144,7 +144,7 @@ function SectionHeading({
       <p className={`mb-3 text-xs font-semibold uppercase ${light ? "text-gold" : "text-terracotta"}`}>
         {eyebrow}
       </p>
-      <h2 className={`font-display text-4xl leading-[1.05] sm:text-5xl ${light ? "text-brand-white" : "text-forest"}`}>
+      <h2 className={`font-display text-4xl font-semibold leading-[1.05] sm:text-5xl ${light ? "text-brand-white" : "text-forest"}`}>
         {title}
       </h2>
       {copy ? (
@@ -158,43 +158,42 @@ function SectionHeading({
 
 function DestinationCard({ destination }: { destination: Destination }) {
   return (
-    <article className="group overflow-hidden border border-forest/10 bg-brand-white">
-      <div className="relative aspect-[4/3] overflow-hidden bg-forest/10">
+    <article className="group relative isolate flex min-h-72 overflow-hidden rounded-lg bg-forest sm:min-h-80">
         <img
           src={destination.image}
           alt={destination.alt}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-4 top-4 bg-ivory px-3 py-1.5 text-xs font-semibold text-forest">
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-charcoal/10" />
+        <span className="absolute left-4 top-4 rounded-full bg-ivory px-3 py-1.5 text-xs font-semibold uppercase text-forest">
           {destination.region}
         </span>
-      </div>
-      <div className="p-5 sm:p-6">
-        <p className="flex items-center gap-2 text-xs uppercase text-muted-grey">
-          <MapPin aria-hidden="true" className="size-3.5 text-terracotta" />
-          {destination.location}
-        </p>
-        <h3 className="mt-3 font-display text-3xl text-forest">{destination.name}</h3>
-        <p className="mt-2 min-h-14 text-sm leading-6 text-charcoal/75">{destination.descriptor}</p>
-        <a
-          href={whatsappHref(destination.message)}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-terracotta"
-        >
-          Ask about {destination.name}
-          <ArrowUpRight aria-hidden="true" className="size-4" />
-        </a>
-      </div>
+        <div className="relative mt-auto w-full p-5 text-brand-white sm:p-6">
+          <p className="flex items-center gap-2 text-xs uppercase text-brand-white/80">
+            <MapPin aria-hidden="true" className="size-3.5 text-gold" />
+            {destination.location}
+          </p>
+          <h3 className="mt-2 font-display text-3xl font-semibold">{destination.name}</h3>
+          <p className="mt-2 max-w-md text-sm leading-6 text-brand-white/85">{destination.descriptor}</p>
+          <a
+            href={whatsappHref(destination.message)}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-white transition-colors hover:text-gold"
+          >
+            Ask about {destination.name}
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+        </div>
     </article>
   );
 }
 
 function TripCard({ trip }: { trip: (typeof featuredTrips)[number] }) {
   return (
-    <article className="group overflow-hidden border border-forest/10 bg-brand-white">
+    <article className="group overflow-hidden rounded-lg border border-forest/10 bg-brand-white">
       <div className="relative aspect-[4/3] overflow-hidden bg-forest/10">
         <img
           src={trip.image}
@@ -203,14 +202,17 @@ function TripCard({ trip }: { trip: (typeof featuredTrips)[number] }) {
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute bottom-4 left-4 bg-ivory px-3 py-1.5 text-xs font-semibold text-forest">
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
+        <span className="absolute left-4 top-4 rounded-full bg-ivory px-3 py-1.5 text-xs font-semibold text-forest">
           {trip.category}
         </span>
+        <div className="absolute inset-x-0 bottom-0 p-5 text-brand-white sm:p-6">
+          <p className="text-xs font-semibold uppercase text-gold">{trip.place}</p>
+          <h3 className="mt-2 font-display text-3xl font-semibold leading-tight">{trip.title}</h3>
+          <p className="mt-3 text-sm leading-6 text-brand-white/85">{trip.detail}</p>
+        </div>
       </div>
       <div className="p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase text-terracotta">{trip.place}</p>
-        <h3 className="mt-2 font-display text-3xl leading-tight text-forest">{trip.title}</h3>
-        <p className="mt-3 text-sm leading-6 text-charcoal/75">{trip.detail}</p>
         <a
           href={whatsappHref(trip.message)}
           target="_blank"
@@ -227,21 +229,25 @@ function TripCard({ trip }: { trip: (typeof featuredTrips)[number] }) {
 
 function JourneySteps() {
   const steps = [
-    { number: "01", title: "Start with a feeling", copy: "A place, a pace, a little more time together — begin with what you want the journey to feel like.", icon: Compass },
-    { number: "02", title: "Shape the experience", copy: "Share your idea with our team and explore the destination and travel style that fit it.", icon: Heart },
-    { number: "03", title: "Go make the story", copy: "Take the first step, meet the world along the way and make memories worth carrying home.", icon: Leaf },
+    { number: "01", title: "Share your idea", copy: "Tell us what kind of place, pace and experience you have in mind.", icon: MapPin },
+    { number: "02", title: "Explore the journey", copy: "Discover destinations and travel styles that fit what you are looking for.", icon: Compass },
+    { number: "03", title: "Shape the details", copy: "Talk through the possibilities with our team and decide what feels right.", icon: Heart },
+    { number: "04", title: "Make the story", copy: "Take the first step toward a journey built around your own experience.", icon: Leaf },
   ];
 
   return (
-    <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+    <div className="relative mt-14 grid gap-x-5 gap-y-14 md:grid-cols-2 xl:grid-cols-4">
+      <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-0 hidden border-t border-forest/50 xl:block" />
       {steps.map(({ number, title, copy, icon: Icon }) => (
-        <article key={number} className="border-t border-forest/20 pt-5">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-3xl text-terracotta">{number}</span>
-            <Icon aria-hidden="true" className="size-5 text-forest" />
+        <article key={number} className="relative z-10 rounded-lg border border-forest/15 bg-brand-white p-5 pt-0 sm:p-6 sm:pt-0">
+          <div className="relative grid h-16 place-items-center">
+            <span className={`absolute -top-8 grid size-16 place-items-center rounded-full border-2 font-display text-2xl font-semibold shadow-sm ${number === "04" ? "border-gold bg-gold text-charcoal" : "border-forest bg-brand-white text-forest"}`}>
+              {number}
+            </span>
           </div>
-          <h3 className="mt-6 font-display text-2xl text-forest">{title}</h3>
-          <p className="mt-2 text-sm leading-6 text-charcoal/70">{copy}</p>
+          <Icon aria-hidden="true" className="size-5 text-terracotta" />
+          <h3 className="mt-4 font-display text-xl font-semibold text-forest">{title}</h3>
+          <p className="mt-2 text-sm leading-6 text-charcoal/75">{copy}</p>
         </article>
       ))}
     </div>
@@ -270,19 +276,18 @@ export function HomePage() {
             Curated destinations, meaningful experiences and good company — for journeys that stay with you.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button asChild size="lg" className="bg-gold text-charcoal hover:bg-gold/90">
+            <WhatsAppCta
+              message="Hi JUSTTRAVEL360, I'd like to talk with a travel expert about my next journey."
+              className="bg-gold text-charcoal hover:bg-gold/90"
+            >
+              Talk to an expert
+            </WhatsAppCta>
+            <Button asChild size="lg" variant="outline" className="border-brand-white/60 bg-charcoal/20 text-brand-white hover:bg-brand-white/10 hover:text-brand-white">
               <Link to="/trips">
                 Explore trips
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <WhatsAppCta
-              message="Hi JUSTTRAVEL360, I'd like to talk with a travel expert about my next journey."
-              variant="outline"
-              className="border-brand-white/50 bg-charcoal/20 text-brand-white hover:bg-brand-white/10 hover:text-brand-white"
-            >
-              Talk to an expert
-            </WhatsAppCta>
           </div>
           <div className="mt-12 flex items-center gap-3 text-xs text-brand-white/75 sm:mt-16">
             <span className="grid size-8 place-items-center rounded-full border border-brand-white/40">
@@ -345,7 +350,7 @@ export function HomePage() {
               All destinations <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {homeDestinations.map((destination) => (
               <DestinationCard key={destination.name} destination={destination} />
             ))}
@@ -353,23 +358,22 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-forest py-16 text-brand-white sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
+      <section className="bg-muted py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionHeading
             eyebrow="The journey, together"
             title="A little more connection. A lot more story."
             copy="We believe travel is richer when it brings people together — around new places, shared experiences and the stories that stay long after the journey ends."
-            light
           />
           <JourneySteps />
-        </div>
-        <div className="mx-auto mt-12 max-w-7xl px-5 sm:px-8 lg:px-10">
-          <WhatsAppCta
-            message="Hi JUSTTRAVEL360, I'd like to hear about group travel and upcoming departures."
-            className="bg-gold text-charcoal hover:bg-gold/90"
-          >
-            Discover group travel
-          </WhatsAppCta>
+          <div className="mt-10">
+            <WhatsAppCta
+              message="Hi JUSTTRAVEL360, I'd like to hear about group travel and upcoming departures."
+              className="bg-forest text-brand-white hover:bg-ocean"
+            >
+              Discover group travel
+            </WhatsAppCta>
+          </div>
         </div>
       </section>
 

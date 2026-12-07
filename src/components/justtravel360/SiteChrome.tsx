@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 
@@ -101,17 +101,17 @@ export function SiteHeader() {
           to="/"
           aria-label="JUSTTRAVEL360 home"
           onClick={() => setMenuOpen(false)}
-          className="flex min-w-0 items-center"
+          className="flex min-w-0 items-center gap-2"
         >
           <img
             src={logoAsset}
             alt=""
             aria-hidden="true"
-            className="size-10 shrink-0 rounded-sm bg-brand-white object-contain p-1 sm:size-11"
+            className="size-11 shrink-0 rounded-sm bg-brand-white object-contain p-1 sm:size-12"
           />
-          <span className="ml-2 min-w-0">
-            <span className="block whitespace-nowrap font-display text-lg leading-tight text-forest sm:text-xl">JUSTTRAVEL360</span>
-            <span className="hidden whitespace-nowrap text-[9px] font-semibold uppercase leading-tight text-terracotta sm:block">We build through travel</span>
+          <span className="min-w-0">
+            <span className="block whitespace-nowrap font-display text-base font-bold leading-tight text-forest sm:text-lg">JUSTTRAVEL360</span>
+            <span className="block whitespace-nowrap text-[8px] font-semibold uppercase leading-tight text-terracotta sm:text-[9px]">We build through travel</span>
           </span>
         </Link>
 
@@ -129,10 +129,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
-          <Button asChild size="sm" className="hidden bg-gold text-charcoal hover:bg-gold/90 sm:inline-flex">
+          <Button asChild size="sm" className="hidden bg-forest text-brand-white hover:bg-ocean sm:inline-flex">
             <a href={whatsappHref(bookingMessage)} target="_blank" rel="noreferrer">
               <MessageCircle aria-hidden="true" />
-              <span>{bookingLabel}</span>
+              <span>WhatsApp us</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           </Button>
@@ -167,7 +167,7 @@ export function SiteHeader() {
             <Button asChild className="mt-3 w-full bg-gold text-charcoal hover:bg-gold/90">
               <a href={whatsappHref(bookingMessage)} target="_blank" rel="noreferrer">
                 <MessageCircle aria-hidden="true" />
-                {bookingLabel}
+                WhatsApp us
               </a>
             </Button>
           </div>
@@ -177,36 +177,59 @@ export function SiteHeader() {
   );
 }
 
+export function WhatsAppFloatingButton() {
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setFooterVisible(entry.isIntersecting);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Button
+      asChild
+      size="lg"
+      className={`fixed bottom-5 right-5 z-50 hidden h-14 w-14 rounded-full bg-forest text-brand-white shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:bg-ocean sm:inline-flex sm:w-auto sm:gap-3 sm:px-5 ${footerVisible ? "sm:hidden" : ""}`}
+    >
+      <a
+        href={whatsappHref(bookingMessage)}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with JUSTTRAVEL360 on WhatsApp"
+        title="Chat with JUSTTRAVEL360 on WhatsApp"
+      >
+        <MessageCircle aria-hidden="true" className="size-5" />
+        <span className="hidden sm:inline">WhatsApp us</span>
+        <span className="sr-only sm:hidden">WhatsApp us</span>
+      </a>
+    </Button>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="bg-forest text-brand-white">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pt-16">
-        <div className="grid gap-10 border-b border-brand-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        <div className="grid gap-10 border-b border-brand-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_0.9fr_1fr_1fr] lg:gap-8">
           <section className="lg:col-span-1">
             <p className="font-display text-3xl">JUSTTRAVEL360</p>
             <p className="mt-2 text-xs font-semibold uppercase text-gold">WE BUILD THROUGH TRAVEL.</p>
             <p className="mt-5 max-w-xs text-sm leading-6 text-brand-white/75">
               We believe the best journeys are built around experiences, connections and stories worth remembering. Discover curated destinations, join like-minded travellers and experience the world differently.
             </p>
-            <div className="mt-6 border-l border-gold pl-4">
-              <p className="text-xs font-semibold uppercase text-gold">Newsletter</p>
-              <p className="mt-2 text-sm leading-6 text-brand-white/75">
-                Get travel inspiration, exclusive trip announcements and updates on upcoming departures.
-              </p>
-              <a
-                href={whatsappHref("Hi JUSTTRAVEL360, I'd like to hear about travel inspiration and upcoming departures.")}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-white transition-colors hover:text-gold"
-              >
-                <MessageCircle aria-hidden="true" className="size-4" />
-                Ask about trip updates
-                <ArrowUpRight aria-hidden="true" className="size-4" />
+            <Button asChild size="sm" className="mt-6 bg-gold text-charcoal hover:bg-gold/90">
+              <a href={whatsappHref(bookingMessage)} target="_blank" rel="noreferrer">
+                <MessageCircle aria-hidden="true" />
+                {bookingLabel}
+                <ArrowUpRight aria-hidden="true" />
               </a>
-              <p className="mt-3 text-xs leading-5 text-brand-white/55">
-                Ask us for the Privacy Policy before joining.
-              </p>
-            </div>
+            </Button>
           </section>
 
           <FooterColumn title="Explore" items={exploreLinks} />
@@ -218,7 +241,6 @@ export function SiteFooter() {
         <div className="grid gap-6 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase text-gold">Connect with us</p>
-            <p className="mt-2 text-sm text-brand-white/75">Instagram <span aria-hidden="true">·</span> Facebook <span aria-hidden="true">·</span> YouTube <span aria-hidden="true">·</span> LinkedIn</p>
             <p className="mt-2 text-sm text-brand-white/75">
               Call or WhatsApp: <a href={contactNumberHref} className="text-brand-white transition-colors hover:text-gold">{contactNumberDisplay}</a>
             </p>
