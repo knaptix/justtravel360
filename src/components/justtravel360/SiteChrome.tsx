@@ -111,7 +111,7 @@ export function SiteHeader() {
           />
           <span className="min-w-0">
             <span className="block whitespace-nowrap font-display text-base font-bold leading-tight text-forest sm:text-lg">JUSTTRAVEL360</span>
-            <span className="hidden whitespace-nowrap text-[9px] font-semibold uppercase leading-tight text-terracotta sm:block">We build through travel</span>
+            <span className="block whitespace-nowrap text-[8px] font-semibold uppercase leading-tight text-terracotta sm:text-[9px]">We build through travel</span>
           </span>
         </Link>
 
