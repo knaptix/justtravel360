@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 
@@ -178,11 +178,24 @@ export function SiteHeader() {
 }
 
 export function WhatsAppFloatingButton() {
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setFooterVisible(entry.isIntersecting);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <Button
       asChild
       size="lg"
-      className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-forest text-brand-white shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:bg-ocean sm:w-auto sm:gap-3 sm:px-5"
+      className={`fixed bottom-5 right-5 z-50 hidden h-14 w-14 rounded-full bg-forest text-brand-white shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:bg-ocean sm:inline-flex sm:w-auto sm:gap-3 sm:px-5 ${footerVisible ? "sm:hidden" : ""}`}
     >
       <a
         href={whatsappHref(bookingMessage)}
