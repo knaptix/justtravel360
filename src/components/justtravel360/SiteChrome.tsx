@@ -1,7 +1,7 @@
 import { useEffect, useState, type FocusEvent, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Facebook, Instagram, Linkedin, Menu, MessageCircle, Phone, X, Youtube } from "lucide-react";
 
 import logoAsset from "@/assets/justtravel360-logo-final.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,13 @@ const navigation = [
   { to: "/trips", label: "Curated trips" },
   { to: "/our-story", label: "Our story" },
   { to: "/contact", label: "Contact" },
+] as const;
+
+const socialIcons = [
+  { label: "Instagram", Icon: Instagram },
+  { label: "Facebook", Icon: Facebook },
+  { label: "YouTube", Icon: Youtube },
+  { label: "LinkedIn", Icon: Linkedin },
 ] as const;
 
 type InternalPath = (typeof navigation)[number]["to"];
@@ -288,27 +295,53 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-ocean/10 bg-ivory">
       <div className="mx-auto max-w-7xl px-5 pb-6 pt-12 sm:px-8 sm:pt-16 lg:px-10">
-        <div className="grid gap-10 border-b border-ocean/15 pb-10 md:grid-cols-2 lg:grid-cols-[1.05fr_0.7fr_0.8fr_1.25fr] lg:gap-8">
+        <div className="grid gap-10 border-b border-ocean/15 pb-10 md:grid-cols-2 lg:grid-cols-[1.05fr_0.85fr_0.9fr_0.8fr_1.2fr] lg:gap-6">
           <section className="max-w-xs">
             <Link to="/" aria-label="JUSTTRAVEL360 home" className="inline-flex w-52 max-w-full items-center">
               <BrandLogo className="max-h-12" />
             </Link>
-            <p className="mt-5 text-sm leading-6 text-charcoal/70">Journeys shaped by experience, connection, and stories worth remembering.</p>
-            <a href={whatsappHref("Hi JUSTTRAVEL360, I'd like to speak with a travel expert.")} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-terracotta">
-              Talk to a travel expert <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
+            <p className="mt-5 text-xs font-semibold uppercase text-terracotta">We build through travel.</p>
+            <p className="mt-2 text-sm leading-6 text-charcoal/70">We believe the best journeys are built around experiences, connections, and stories worth remembering.</p>
+            <div className="mt-6">
+              <h2 className="text-xs font-semibold uppercase text-terracotta">Connect with us</h2>
+              <ul aria-label="Social profiles; official links coming soon" className="mt-3 flex flex-wrap gap-2">
+                {socialIcons.map(({ label, Icon }) => (
+                  <li key={label}>
+                    <span role="img" aria-label={`${label} profile link coming soon`} title={`${label} link coming soon`} className="grid size-10 place-items-center rounded-full border border-ocean/15 bg-brand-white text-ocean">
+                      <Icon aria-hidden="true" className="size-4" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-charcoal/60">Official profile links coming soon.</p>
+            </div>
           </section>
 
-          <nav aria-label="Explore" className="min-w-0">
-            <h2 className="mb-4 text-xs font-semibold uppercase text-terracotta">Explore</h2>
+          <nav aria-label="Footer navigation" className="min-w-0">
+            <h2 className="mb-4 text-xs font-semibold uppercase text-terracotta">Find your next journey</h2>
             <ul className="space-y-3">
-              {navigation.slice(0, 2).map((item) => (
-                <li key={item.label}><Link to={item.to as InternalPath} className="text-sm text-charcoal/75 transition-colors hover:text-ocean">{item.label}</Link></li>
-              ))}
-              <li><Link to="/our-story" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Our story</Link></li>
+              <li><Link to="/destinations" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Destinations</Link></li>
+              <li><Link to="/trips" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Trips</Link></li>
+              <li><Link to="/trips" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Group Travel</Link></li>
+              <li><Link to="/our-story" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Our Story</Link></li>
               <li><Link to="/contact" className="text-sm text-charcoal/75 transition-colors hover:text-ocean">Contact</Link></li>
             </ul>
           </nav>
+
+          <section className="min-w-0">
+            <h2 className="mb-4 text-xs font-semibold uppercase text-terracotta">Booking support</h2>
+            <Button asChild size="default" className="min-h-11 w-full rounded-full bg-whatsapp px-3 text-brand-white hover:bg-whatsapp/90">
+              <a href={whatsappHref(bookingMessage)} target="_blank" rel="noreferrer">
+                <MessageCircle aria-hidden="true" /> {bookingLabel}
+              </a>
+            </Button>
+            <a href={whatsappHref("Hi JUSTTRAVEL360, I need help with an existing booking.")} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-terracotta">
+              Find Booking <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+            <a href={whatsappHref("Hi JUSTTRAVEL360, I'd like to speak with a travel expert.")} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-terracotta">
+              Talk to an Expert <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+          </section>
 
           <section className="min-w-0">
             <h2 className="mb-4 text-xs font-semibold uppercase text-terracotta">Get in touch</h2>
@@ -326,7 +359,7 @@ export function SiteFooter() {
 
         <div className="grid gap-3 pt-5 text-xs leading-5 text-charcoal/60 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <p>© {new Date().getFullYear()} · Travel responsibly. Explore respectfully.</p>
-          <p className="sm:text-right">Stories made along the way.</p>
+          <p className="sm:text-right">We build through travel.</p>
         </div>
       </div>
     </footer>
