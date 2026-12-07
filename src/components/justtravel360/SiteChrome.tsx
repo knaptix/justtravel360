@@ -25,7 +25,7 @@ function BrandLogo({ className = "" }: { className?: string }) {
       src={logoAsset.url}
       alt=""
       aria-hidden="true"
-      className={`block h-auto w-full object-contain ${className}`}
+      className={`block h-auto max-w-full object-contain ${className}`}
       decoding="async"
     />
   );
@@ -43,7 +43,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
           className="flex min-w-0 items-center"
         >
-          <BrandLogo className="w-[clamp(7.5rem,27vw,12rem)] max-h-12" />
+          <BrandLogo className="w-[clamp(9rem,24vw,15rem)] max-h-14" />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-7 lg:flex">
@@ -51,7 +51,7 @@ export function SiteHeader() {
             <Link
               key={item.label}
               to={item.to}
-              activeProps={{ className: "text-ocean after:scale-x-100" }}
+              activeProps={{ className: "text-ocean" }}
               className="group relative whitespace-nowrap py-3 text-sm font-medium text-charcoal/80 transition-colors hover:text-ocean"
             >
               {item.label}
@@ -179,7 +179,8 @@ export function WhatsAppFloatingButton() {
   const [pointerWithin, setPointerWithin] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(false);
-  const panelOpen = pointerWithin || focusWithin || pinnedOpen;
+  const [dismissedByClick, setDismissedByClick] = useState(false);
+  const panelOpen = (pointerWithin || focusWithin || pinnedOpen) && !dismissedByClick;
 
   useEffect(() => {
     const footer = document.querySelector("footer");
@@ -202,9 +203,18 @@ export function WhatsAppFloatingButton() {
   return (
     <div
       className={`group fixed bottom-3 right-3 z-50 sm:bottom-5 sm:right-5 ${footerVisible ? "hidden" : ""}`}
-      onPointerEnter={() => setPointerWithin(true)}
-      onPointerLeave={() => setPointerWithin(false)}
-      onFocusCapture={() => setFocusWithin(true)}
+      onPointerEnter={() => {
+        setPointerWithin(true);
+        setDismissedByClick(false);
+      }}
+      onPointerLeave={() => {
+        setPointerWithin(false);
+        setDismissedByClick(false);
+      }}
+      onFocusCapture={() => {
+        setFocusWithin(true);
+        setDismissedByClick(false);
+      }}
       onBlurCapture={handleBlur}
     >
       <section
@@ -260,7 +270,13 @@ export function WhatsAppFloatingButton() {
         aria-label={panelOpen ? "Close travel questions" : "Open travel questions and chat on WhatsApp"}
         aria-expanded={panelOpen}
         aria-controls="whatsapp-quick-panel"
-        onClick={() => setPinnedOpen((open) => !open)}
+        onClick={() => {
+          setPinnedOpen((open) => {
+            const next = !open;
+            setDismissedByClick(!next);
+            return next;
+          });
+        }}
       >
         {panelOpen ? <X aria-hidden="true" className="size-5" /> : <MessageCircle aria-hidden="true" className="size-5" />}
       </Button>
