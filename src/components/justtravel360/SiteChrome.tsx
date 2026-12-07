@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 
-import logoAsset from "@/assets/justtravel360-logo-clean.png.asset.json";
+import logoAsset from "@/assets/justtravel360-logo-final.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { bookingLabel, bookingMessage, contactNumberDisplay, contactNumberHref, whatsappHref } from "@/lib/justtravel360";

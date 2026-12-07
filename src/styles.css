@@ -190,7 +190,16 @@
 }
 
 .travel-hero-copy {
-  animation: travel-enter 760ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: travel-hero-rise 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes travel-hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .travel-image {
