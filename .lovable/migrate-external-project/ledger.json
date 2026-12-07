@@ -1,0 +1,97 @@
+{
+  "source": "github",
+  "source_url": "https://github.com/knaptix/justtravel-destination-stories",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Public GitHub repository",
+      "outcome": "Five-page JUSTTRAVEL360 site with shared navigation and footer, destination filter, trip/contact inquiries, SEO metadata, and responsive presentation.",
+      "status": "verified",
+      "next_action": "Five routes, unique page metadata, and the core navigation flow passed preview checks."
+    },
+    {
+      "capability": "schema",
+      "source": "Repository Drizzle and generated database artifacts",
+      "outcome": "No application tables were found; the Drizzle schema is blank and generated database types contain no tables.",
+      "status": "not_present",
+      "next_action": "No schema action for the observed static site; revisit only if a data-backed feature is required."
+    },
+    {
+      "capability": "records",
+      "source": "No record export attached",
+      "outcome": "No record export was present. The site has no app data call sites or tables; the source .env was excluded and not read.",
+      "status": "pending",
+      "next_action": "Ask whether any production records should be preserved; request sanitized CSV or JSON exports if applicable."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Generated auth scaffolding; no identity export",
+      "outcome": "No sign-in flow or user-specific page was found; any hosted user accounts cannot be verified from repository code alone.",
+      "status": "pending",
+      "next_action": "Ask whether any production user identities need migration; request a sanitized identity/profile export if applicable."
+    },
+    {
+      "capability": "authorization",
+      "source": "Repository code and schema",
+      "outcome": "No app roles, permission rules, or data access policies were found.",
+      "status": "not_present",
+      "next_action": "No action for the observed public site."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "GitHub archive",
+      "outcome": "Four photographs and the bundled 64-pixel brand mark were imported. The full logo exists only as a source-project pointer; its hosted file returned 401, so the preview uses the mark beside a text wordmark.",
+      "status": "partial",
+      "next_action": "Replace the small mark with the original high-resolution logo if the owner supplies it."
+    },
+    {
+      "capability": "external providers",
+      "source": "JUSTTRAVEL360 page links",
+      "outcome": "WhatsApp inquiry links and a telephone link are present; no active provider API calls, checkout, or AI flow were found.",
+      "status": "verified",
+      "next_action": "Inquiry and telephone destinations were checked without opening external services."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Repository routes",
+      "outcome": "No application API endpoints were found.",
+      "status": "not_present",
+      "next_action": "No action."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "Repository routes and integrations",
+      "outcome": "No OAuth callbacks or provider webhooks were found.",
+      "status": "not_present",
+      "next_action": "No action."
+    },
+    {
+      "capability": "schedules",
+      "source": "Repository routes and integrations",
+      "outcome": "No scheduled jobs or cron handlers were found.",
+      "status": "not_present",
+      "next_action": "No action."
+    },
+    {
+      "capability": "secrets",
+      "source": "Source environment file and generated integration scaffolding",
+      "outcome": "The source .env was excluded and not copied. No credentials are needed for the observed static pages or WhatsApp links.",
+      "status": "not_required",
+      "next_action": "Do not import source environment values; revisit only if a retained backend feature is confirmed."
+    },
+    {
+      "capability": "cutover",
+      "source": "Source deployment",
+      "outcome": "No production domain or cutover request was supplied; the source deployment remains untouched.",
+      "status": "not_started",
+      "next_action": "Keep the source site in place unless the owner explicitly approves a production cutover."
+    },
+    {
+      "capability": "verification",
+      "source": "Target project preview",
+      "outcome": "All five routes and unique metadata passed on desktop; all five routes fit phone width; mobile navigation and destination filters worked; the 4,999-rupee inquiry and telephone links matched; six tests passed; no browser errors were observed.",
+      "status": "verified",
+      "next_action": "No further technical verification for the observed static site."
+    }
+  ]
+}
