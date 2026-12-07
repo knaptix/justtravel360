@@ -299,33 +299,38 @@ function WhyTravelSection() {
 
 function StoriesSection() {
   const stories = [
-    { title: "A slower morning on the water", place: "Kerala", image: keralaImage, alt: "A houseboat on Kerala’s quiet backwaters", copy: "Palm-lined channels, gentle light, and time to follow the day at its own pace." },
-    { title: "The road into wide-open skies", place: "Spiti Valley", image: heroImage, alt: "A group taking in the last light over a Himalayan valley", copy: "High desert roads and mountain horizons make room for a different perspective." },
-    { title: "Courtyards full of stories", place: "Rajasthan", image: rajasthanImage, alt: "A sunlit historic courtyard in Rajasthan", copy: "Look closer at the colour, craft, and history held in every old stone wall." },
+    { title: "Into the wide-open quiet", place: "Spiti Valley", category: "India · Mountain journey", image: heroImage, alt: "Travellers taking in the last light over a wide Himalayan valley", copy: "Follow high roads into the mountains, where the horizon opens wide and the day finds its own pace.", message: "Hi JUSTTRAVEL360, I’d like to explore a journey to Spiti Valley. Please share the details." },
+    { title: "Let the water set the pace", place: "Kerala", category: "India · Slow travel", image: keralaImage, alt: "A houseboat drifting through Kerala’s quiet backwaters", copy: "A softer journey through palm-lined canals, warm light, and unhurried hours beside the backwaters.", message: "Hi JUSTTRAVEL360, I’d like to explore a journey to Kerala. Please share the details." },
+    { title: "Look closer at the old cities", place: "Rajasthan", category: "India · Culture", image: rajasthanImage, alt: "A sunlit historic courtyard in Rajasthan", copy: "Pause beneath carved arches and sunlit courtyards, where colour and craft reward a slower look.", message: "Hi JUSTTRAVEL360, I’d like to explore a journey to Rajasthan. Please share the details." },
   ];
 
   return (
     <section className="bg-brand-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mb-9 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-8">
-          <SectionHeading eyebrow="Stories from the road" title="The places stay with you." copy="A few notes from the landscapes and moments that make a journey memorable." />
+          <SectionHeading eyebrow="Field notes · Journey inspiration" title="Stories that begin with a place." copy="Imagine the landscapes, details, and slower moments that could shape a journey of your own." />
           <Link to="/our-story" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean transition-colors hover:text-terracotta sm:mb-1">
             More about us <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {stories.map((story) => (
-            <article key={story.title} className="group overflow-hidden rounded-lg border border-ocean/10 bg-ivory transition-transform duration-300 hover:-translate-y-1">
-              <div className="aspect-[4/3] overflow-hidden bg-ocean/10">
-                <img src={story.image} alt={story.alt} loading="lazy" decoding="async" className="travel-image size-full object-cover" />
-              </div>
-              <div className="p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase text-terracotta">{story.place}</p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-ocean">{story.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-charcoal/70">{story.copy}</p>
-              </div>
-            </article>
-          ))}
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {stories.map((story, index) => {
+            const featured = index === 0;
+            return (
+              <article key={story.title} className={`group relative isolate flex min-h-[24rem] overflow-hidden rounded-lg bg-ocean ${featured ? "min-h-[28rem] md:col-span-2 xl:col-span-2 xl:min-h-[31rem]" : ""}`}>
+                <img src={story.image} alt={story.alt} loading="lazy" decoding="async" className="travel-image absolute inset-0 size-full object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                <div className={`relative mt-auto w-full p-5 text-brand-white sm:p-6 ${featured ? "lg:p-8" : ""}`}>
+                  <p className="text-xs font-semibold uppercase text-gold">{story.category}</p>
+                  <h3 className={`mt-2 max-w-2xl font-display font-semibold leading-tight ${featured ? "text-3xl sm:text-5xl" : "text-2xl"}`}>{story.title}</h3>
+                  <p className={`mt-3 text-sm leading-6 text-brand-white/85 ${featured ? "max-w-2xl" : "max-w-lg"}`}>{story.copy}</p>
+                  <a href={whatsappHref(story.message)} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    Ask about {story.place} <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
