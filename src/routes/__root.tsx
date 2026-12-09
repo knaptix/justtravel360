@@ -12,7 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteFooter, SiteHeader, WhatsAppFloatingButton } from "../components/justtravel360/SiteChrome";
+import { SiteFooter, SiteHeader } from "../components/justtravel360/SiteChrome";
+import { TravelAssistantButton } from "../components/justtravel360/TravelAssistant";
+import { TravelMotionObserver } from "../components/justtravel360/TravelMotionObserver";
 
 function NotFoundComponent() {
   return (
@@ -129,9 +131,10 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="min-h-screen bg-background text-foreground">
         <SiteHeader />
+        <TravelMotionObserver />
         <Outlet />
         <SiteFooter />
-        <WhatsAppFloatingButton />
+        <TravelAssistantButton />
       </div>
     </QueryClientProvider>
   );

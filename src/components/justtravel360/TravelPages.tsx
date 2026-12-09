@@ -157,6 +157,21 @@ function SectionHeading({
   );
 }
 
+function TravelRouteOverlay() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 320 180"
+      fill="none"
+      className="travel-route-overlay pointer-events-none absolute right-[5%] top-[15%] z-0 hidden w-[min(29rem,38vw)] text-gold/80 md:block"
+    >
+      <path d="M14 150C72 144 77 73 135 72s69 51 115 24 30-45 56-67" pathLength="1000" className="travel-route-line" />
+      <circle cx="14" cy="150" r="4" className="travel-route-origin" />
+      <circle cx="306" cy="29" r="4" className="travel-route-marker" />
+    </svg>
+  );
+}
+
 function DestinationCard({ destination, featured = false }: { destination: Destination; featured?: boolean }) {
   return (
     <article className={`group relative isolate flex min-h-72 overflow-hidden rounded-lg bg-ocean ${featured ? "sm:min-h-[30rem] xl:row-span-2" : "sm:min-h-[14rem]"}`}>
@@ -408,6 +423,7 @@ export function HomePage() {
       <section className="relative isolate flex min-h-[620px] items-end overflow-hidden bg-ocean text-brand-white sm:min-h-[680px] lg:min-h-[calc(100svh-5rem)]">
         <img src={heroImage} alt="Travellers taking in the final light over a wide Himalayan valley" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[62%_center]" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/40 to-charcoal/5" />
+        <TravelRouteOverlay />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 lg:px-10 lg:pb-20">
           <div className="travel-hero-copy max-w-4xl">
             <p className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase text-brand-white">
@@ -488,6 +504,7 @@ export function OurStoryPage() {
       <section className="relative isolate flex min-h-[30rem] items-end overflow-hidden bg-ocean text-brand-white sm:min-h-[36rem]">
         <img src={rajasthanImage} alt="A sunlit courtyard in Rajasthan, rich with colour and architectural detail" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/5" />
+        <TravelRouteOverlay />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pb-16 lg:px-10">
           <p className="mb-4 text-xs font-semibold uppercase text-gold">Our story · Our philosophy</p>
           <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">We build through travel.</h1>
@@ -538,6 +555,7 @@ export function DestinationsPage() {
       <section className="relative isolate flex min-h-[26rem] items-end overflow-hidden bg-ocean text-brand-white sm:min-h-[32rem]">
         <img src={bhutanImage} alt="Mountain valley and a traditional Bhutanese dzong" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-charcoal/10" />
+        <TravelRouteOverlay />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pb-16 lg:px-10">
           <p className="mb-4 text-xs font-semibold uppercase text-gold">Destinations · India and beyond</p>
           <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.03] sm:text-6xl lg:text-7xl">Places worth getting lost in.</h1>
@@ -585,6 +603,7 @@ export function TripsPage() {
       <section className="relative isolate flex min-h-[30rem] items-end overflow-hidden bg-ocean text-brand-white sm:min-h-[36rem]">
         <img src={heroImage} alt="Travellers standing together above a wide Himalayan valley" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[55%_center]" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-charcoal/10" />
+        <TravelRouteOverlay />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pb-16 lg:px-10">
           <p className="mb-4 text-xs font-semibold uppercase text-gold">Curated journeys · Group departures</p>
           <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">A trip is the beginning of a story.</h1>
