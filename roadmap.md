@@ -10,3 +10,6 @@
 - [x] Use original editorial travel stories in place of unverifiable customer testimonials.
 - [x] Mirror the requested header labels and actions in the footer, including WhatsApp inquiry links and social icons without placeholder URLs.
 - [ ] Link Instagram, Facebook, YouTube, and LinkedIn after official profile URLs are supplied.
+- [ ] Add a free, local travel assistant with verified FAQ answers, preference capture, and WhatsApp handoff.
+- [ ] Add reduced-motion-aware scroll reveals, image transitions, restrained route graphics, and selected-photo parallax.
+- [ ] Keep this pending work within the requested 2–3-credit limit, reusing current assets and dependencies without paid services or regenerations.
