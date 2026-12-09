@@ -102,7 +102,7 @@ export function updateTravelPreferences(
 
   const dateMatch = text.match(
     new RegExp(
-      `\\b(?:${monthPattern})\\b(?:\\s+\\d{1,2}(?:st|nd|rd|th)?)?(?:\\s*(?:to|through|-)\\s*(?:(?:${monthPattern})\\s*)?\\d{1,2}(?:st|nd|rd|th)?)?(?:,?\\s+\\d{4})?|\\b\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\b(?:this|next)\\s+(?:week|weekend|month|summer|winter)\\b`,
+      `\\b(?:${monthPattern})\\b(?:\\s+(?!\\d)\\d{1,2}(?:st|nd|rd|th)?)?(?:\\s*(?:to|through|-)\\s*(?:(?:${monthPattern})\\s*)?(?!\\d)\\d{1,2}(?:st|nd|rd|th)?)?(?:,?\\s+\\d{4})?|\\b\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\b(?:this|next)\\s+(?:week|weekend|month|summer|winter)\\b`,
       "i",
     ),
   );
